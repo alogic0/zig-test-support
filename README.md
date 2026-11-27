@@ -110,8 +110,10 @@ Pass valid JSON tokens when constructing `number_string` values yourself.
 Workspaces use exclusive random names and mode 0700. Call `close(.success)` or
 `close(.failure)` explicitly; failure retention is opt-in. Report cleanup errors
 alongside the original assertion failure. Do not hand this owner a foreign path.
-PNG inspection validates only the signature, IHDR and dimensions, not CRCs or
-pixels. RSS is in bytes; descriptor counts and RSS return null when unavailable.
+`png.dimensions` reads the PNG header. `png.decodeRgb` checks chunk CRCs and
+the zlib checksum and returns a caller-owned RGB image. It supports packed and
+16-bit samples, palette entries and Adam7. Supply a pixel limit. Alpha and
+color profiles are discarded for sample-level comparisons. RSS is in bytes; descriptor counts and RSS return null when unavailable.
 `resources.measure` requires both measurements and cannot turn absence into zero.
 
 ## Design and validation

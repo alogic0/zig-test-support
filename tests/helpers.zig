@@ -274,3 +274,26 @@ test "file command primary and cleanup failures remain separate after final owne
     try t.expectEqual(error.SecondaryCleanupFailure, report.cleanup_failure.?);
     try t.expect(report.term == null and FakeProcess.Child.cleaned);
 }
+
+test "RGB decoding handles packed palette, Adam7, integer gray, limits and damaged chunks" {
+    const a = t.allocator;
+    const bytes = @embedFile("png/palette.png");
+    const palette = try S.png.decodeRgb(a, bytes, .{ .max_pixels = 4 });
+    defer palette.deinit(a);
+    try t.expectEqualSlices(u8, &.{ 0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11 }, std.mem.sliceAsBytes(palette.pixels));
+    try t.expectError(error.ImageTooLarge, S.png.decodeRgb(a, bytes, .{ .max_pixels = 3 }));
+    var damaged = bytes.*;
+    damaged[30] ^= 1;
+    try t.expectError(error.PngChecksumMismatch, S.png.decodeRgb(a, &damaged, .{ .max_pixels = 4 }));
+    try t.expectError(error.TruncatedPng, S.png.decodeRgb(a, bytes[0 .. bytes.len - 3], .{ .max_pixels = 4 }));
+    const interlaced = try S.png.decodeRgb(a, @embedFile("png/adam7.png"), .{ .max_pixels = 35 });
+    defer interlaced.deinit(a);
+    for (interlaced.pixels, 0..) |pixel, i| {
+        const x: u8 = @intCast(i % 7);
+        const y: u8 = @intCast(i / 7);
+        try t.expectEqual(S.png.Rgb{ x, y, x * y }, pixel);
+    }
+    const gray = try S.png.decodeRgb(a, @embedFile("png/gray16.png"), .{ .max_pixels = 3, .gray16 = .saturate });
+    defer gray.deinit(a);
+    try t.expectEqualSlices(u8, &.{ 1, 1, 1, 255, 255, 255, 255, 255, 255 }, std.mem.sliceAsBytes(gray.pixels));
+}
