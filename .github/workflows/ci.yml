@@ -15,7 +15,7 @@ jobs:
           persist-credentials: false
       - uses: mlugg/setup-zig@d1434d08867e3ee9daa34448df10607b98908d29
         with:
-          version: 0.17.0
+          version: 0.17.1
       - run: test "$(zig version)" = "$(cat .zigversion)"
       - run: zig fmt --check build.zig build.zig.zon src tests examples
       - run: zig build test example -Doptimize=${{ matrix.optimize }} --summary all

@@ -2,10 +2,10 @@
     .name = .test_support,
     .version = "0.2.0",
     .fingerprint = 0x5c453f6dcab1f159,
-    .minimum_zig_version = "0.17.0",
+    .minimum_zig_version = "0.17.1",
     .dependencies = .{ .process = .{
-        .url = "git+https://github.com/alogic0/zig-process.git#e9fcfccecc84f44a362b12de1bee78258b1e811f",
-        .hash = "process-0.6.1-BnTYqMjtAgBVigoM1rPejjGnCcLGv25lTJpl9MH9pLzf",
+        .url = "git+https://github.com/alogic0/zig-process.git#7a4aefcfe1ebf5bad1f2fb3a3dacf97027110f9d",
+        .hash = "process-0.6.1-BnTYqMjtAgCcnyQknfNvHADy4Plwjhfvv1f40MfUctIL",
     } },
     .paths = .{ "build.zig", "build.zig.zon", ".zigversion", "src", "tests", "examples", "docs", "README.md", "DESIGN.md", "LICENSE", "NOTICE", "CHANGELOG.md" },
 }

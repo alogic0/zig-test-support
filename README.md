@@ -1,6 +1,6 @@
 # zig-test-support
 
-Small native acceptance-test helpers, version 0.2.0, for Zig 0.17.0 on Linux:
+Small native acceptance-test helpers, version 0.2.0, for Zig 0.17.1 on Linux:
 bounded commands, asynchronous capture, readiness checks, private workspaces,
 diagnostic snapshots and file/JSON/PNG/resource helpers. Application policy and
 process-wide signal handling belong to callers.
@@ -9,7 +9,7 @@ Licensed under the [MIT License](LICENSE).
 
 ## Build and check
 
-Use Zig 0.17.0, pinned in [.zigversion](.zigversion), on Linux. Zig fetches the
+Use Zig 0.17.1, pinned in [.zigversion](.zigversion), on Linux. Zig fetches the
 [zig-process](https://github.com/alogic0/zig-process) dependency automatically
 using the revision and package hash in [build.zig.zon](build.zig.zon).
 The first build needs network access. From the repository root:
